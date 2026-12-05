@@ -1,120 +1,331 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MecagaChat Pro | Online</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlokDiyarı — Video, Oyun ve Duyuru Topluluğu</title>
+<style>
+:root{--bg:#0b1110;--panel:#121c19;--panel2:#17241f;--line:#263b32;--text:#e8f2ec;--muted:#9bb0a4;--green:#67e39b;--green2:#2fbf78;--red:#ff7272;--gold:#f2c66d;--blue:#78baff;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#17372b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1b2b24;color:var(--text);border-radius:10px;padding:9px 13px}button:hover:not(:disabled){border-color:var(--green);filter:brightness(1.08)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--green2);border-color:var(--green2);color:#06150d;font-weight:800}button.danger{color:#ff9a9a;border-color:#693b3b;background:#321d20}button.ghost{background:transparent}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}.tag{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:11px;color:var(--muted);gap:5px}.tag.green{color:var(--green);border-color:#326d4e}.tag.gold{color:var(--gold);border-color:#69552c}.tag.red{color:#ff9a9a;border-color:#693b3b}.tag.blue{color:var(--blue);border-color:#365c85}
+header{position:sticky;top:0;z-index:10;background:#0c1512eF;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}.top{max-width:1250px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:18px}.logo{font-size:22px;font-weight:950;letter-spacing:1px;color:var(--green)}.logo span{color:white}.nav{display:flex;gap:7px;flex:1;flex-wrap:wrap}.nav button{border:0;background:transparent;color:var(--muted)}.nav button.active{color:var(--green);background:#183126}.userbar{display:flex;gap:8px;align-items:center}.wrap{max-width:1250px;margin:25px auto;padding:0 20px}.hero{background:linear-gradient(120deg,#173e2c,#15251f 60%,#192d38);border:1px solid #315943;border-radius:20px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow)}.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 8px}.hero p{max-width:650px;color:#c0d2c7;margin:0}.heroMark{font-size:66px;filter:drop-shadow(0 10px 15px #0008)}.homeTopGrid{display:grid;grid-template-columns:1.25fr .85fr;gap:14px;margin:18px 0}.homeTopGrid .post{padding:12px}.homeTopGrid .post h3{font-size:15px;margin:8px 0 4px}.homeTopGrid .post p{font-size:13px;margin:5px 0}.homeTopGrid .post .postactions{padding-top:8px;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.panel,.post,.modalbox{background:var(--panel);border:1px solid var(--line);border-radius:15px}.stat{padding:15px}.stat b{display:block;font-size:25px;color:var(--green)}.stat span{color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}.panel{padding:17px;margin-bottom:15px}.panel h2,.panel h3{margin:0 0 13px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px}.feed{display:grid;gap:13px}.post{padding:17px}.post.pinned{border-color:#7c682e;box-shadow:inset 3px 0 var(--gold)}.posthead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.author{display:flex;gap:10px;align-items:center}.avatar{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#326b4b,#203e56);display:grid;place-items:center;font-weight:900;flex-shrink:0}.linkbtn{background:none;border:0;padding:0;color:inherit;font-weight:700;text-align:left}.linkbtn:hover{color:var(--green)}.post h3{margin:13px 0 6px;font-size:19px}.post p{white-space:pre-wrap;color:#c9d8cf}.postimg{width:100%;max-height:300px;object-fit:cover;border-radius:11px;margin-top:10px;border:1px solid var(--line)}.spoilerWrap{position:relative;border-radius:12px;overflow:hidden;margin:10px 0}.spoilerWrap.masked .spoilerContent{filter:blur(12px);user-select:none;pointer-events:none}.spoilerOverlay{position:absolute;inset:0;background:#0b1411b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center}.eventBox{background:#0e1b16;border:1px solid #2d4c3e;border-radius:11px;padding:10px 12px;margin:10px 0;font-size:13px}.videoFrame{position:relative;width:100%;aspect-ratio:16/9;margin:12px 0;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}.videoFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.videoLink{display:inline-block;margin:0 0 10px;color:var(--green);font-size:13px}.postactions{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:13px}.postactions button{font-size:12px;padding:7px 10px}.vote{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap;background:#0e1814;border:1px solid var(--line);padding:10px;border-radius:11px}.vote button{padding:5px 10px}.vote button.activeVote{border-color:var(--green);background:#1b382a;color:var(--green);font-weight:800}.vote .score{font-weight:900;color:var(--green);min-width:24px;text-align:center}.commentlist{margin-top:10px;display:grid;gap:7px}.comment{background:#0e1814;border-radius:9px;padding:9px 11px;font-size:13px}.comment small{color:var(--muted)}.commenttools{float:right;display:flex;gap:5px}.commenttools button{font-size:11px;padding:3px 7px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.checkline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:10px 0}.checkline input{width:auto}input,textarea,select{width:100%;background:#0b1511;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px;outline:none}textarea{min-height:95px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--green)}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}.actions{display:flex;gap:8px;flex-wrap:wrap}.sideitem{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px;gap:8px}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:600}.notice{border:1px solid #6d592d;background:#2a2416;color:#f5d995;padding:11px;border-radius:10px;font-size:12px;margin-bottom:14px}.empty{text-align:center;padding:35px;color:var(--muted)}.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:30}.modalbox{width:min(560px,100%);padding:22px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}.modalbox h2{margin-top:0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#193d2a;border:1px solid #43885e;border-radius:10px;padding:11px 16px;z-index:50;box-shadow:var(--shadow)}.bar{height:7px;background:#26372e;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:9px}
+@media(max-width:850px){.homeTopGrid{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.heroMark{display:none}.top{flex-wrap:wrap}.nav{order:3;flex-basis:100%}}.userbar{margin-left:auto}
+@media(max-width:520px){.wrap{padding:0 12px}.hero{padding:20px}.stats{gap:8px}.stat{padding:11px}.post{padding:13px}}
+</style>
 </head>
 <body>
-
-    <div id="authScreen" class="overlay">
-        <div class="auth-card">
-            <h1 id="authTitle">Giriş Yap</h1>
-            <p style="color: #b9bbbe; font-size: 14px; margin-bottom: 20px;">MecagaChat dünyasına hoş geldin!</p>
-            
-            <div id="registerFields" style="display:none;">
-                <input type="text" id="authUsername" placeholder="Kullanıcı Adı">
-            </div>
-            
-            <input type="email" id="authEmail" placeholder="E-posta">
-            <input type="password" id="authPassword" placeholder="Şifre">
-            
-            <button id="authBtn">Devam Et</button>
-            <p id="toggleAuth">Hesabın yok mu? Kayıt Ol</p>
+<header><div class="top"><div class="logo">Blok<span>Diyarı</span> 🎮</div><nav class="nav"><button class="active" data-page="home">Ana Sayfa</button><button data-page="feed">Topluluk</button><button data-page="polls">Oylamalar</button><button data-page="leaderboard">Liderlik</button><button data-page="admin" id="adminNav" class="hidden">Yönetim Paneli</button></nav><div class="userbar"><span id="who" class="small muted">Misafir</span><button id="loginBtn">Giriş</button><button id="logoutBtn" class="hidden">Çıkış</button></div></div></header>
+<main class="wrap">
+<section id="homePage">
+<div class="hero"><div><span class="tag green">YOUTUBE • OYUN • TOPLULUK</span><h1>Videoların, oyunların ve fikirlerin<br>tek bir diyarda buluşsun.</h1><p>Videoları keşfet, fikirlerini paylaş, oylamalara katıl ve topluluğun en aktif üyeleri arasına gir.</p><div class="actions" style="margin-top:18px"><button class="primary" onclick="go('feed')">Topluluğa katıl</button><button onclick="go('polls')">Oylamalara göz at</button></div></div><div class="heroMark">🟩⛏️</div></div>
+<div class="homeTopGrid">
+  <div class="panel"><div class="sectionhead" style="margin:0 0 10px"><h2>🆕 Son yüklenenler</h2><button class="ghost" onclick="go('feed')">Tümünü gör →</button></div><div id="latestUploads" class="feed"></div></div>
+  <div class="panel"><div class="sectionhead" style="margin:0 0 10px"><h2>📢 Duyurular & Etkinlikler</h2><span class="tag gold">Güncel</span></div><div id="announcements" class="feed"></div></div>
+</div>
+<div class="stats" id="homeStats"></div>
+<div class="layout">
+  <div>
+    <div class="panel"><h3>🎬 Öne çıkan video vitrini</h3><div id="videoShowcase"></div></div>
+    <div class="sectionhead"><h2>Öne çıkan içerikler</h2><button class="ghost" onclick="go('feed')">Tümünü gör →</button></div>
+    <div id="featured" class="feed"></div>
+  </div>
+  <aside>
+    <div class="panel"><h3>🏆 Haftanın aktifleri</h3><div id="miniLeaders"></div></div>
+    <div class="panel"><h3>📌 Topluluk notu</h3><p class="muted small">BlokDiyarı topluluğuna hoş geldin! Saygılı ol, spoiler ve sunucu duyurularında etiketleri doğru kullan.</p></div>
+  </aside>
+</div>
+</section>
+<section id="feedPage" class="hidden">
+  <div class="sectionhead"><div><h1>Paylaşım akışı</h1><p class="muted">Video, rehber, haber, etkinlik ve fikirlerini paylaş.</p></div><button class="primary" onclick="openComposer()">＋ İçerik paylaş</button></div>
+  <div class="layout">
+    <div>
+      <div class="panel">
+        <div class="row">
+          <input id="searchFeed" oninput="renderFeed()" placeholder="Başlık, açıklama veya kullanıcı ara...">
+          <select id="sortFeed" onchange="renderFeed()"><option value="new">En yeni</option><option value="top">En çok oy alan</option><option value="comments">En çok yorum</option></select>
+          <select id="filterFeed" onchange="renderFeed()"><option value="all">Tüm kategoriler</option><option>Video</option><option>Rehber</option><option>Haber</option><option>Etkinlik</option><option>Fikir</option><option>Duyuru</option></select>
         </div>
+      </div>
+      <div id="feed" class="feed"></div>
     </div>
-
-    <div id="mainApp" style="display:none;">
-        
-        <nav class="server-sidebar">
-            <div class="nav-icon active" id="globalBtn" title="Global Sohbet">🌐</div>
-            <div class="nav-icon" id="friendsBtn" title="Arkadaşlar">👥</div>
-            <div class="separator"></div>
-            <div class="nav-icon add-btn" id="openChanModal" onclick="window.addNewChannelPrompt()">+</div>
-        </nav>
-
-        <aside class="channels-sidebar">
-            <header class="sidebar-header">
-                <span>MecagaChat</span>
-                <span class="online-count">● Online</span>
-            </header>
-            
-            <div id="channelList" class="scroller">
-                <div class="channel-category">METİN KANALLARI</div>
-                <div class="channel-item active"># genel</div>
-            </div>
-
-            <footer class="user-footer">
-                <div class="avatar" id="myAvatar">M</div>
-                <div class="user-info">
-                    <span id="displayUserName">Yükleniyor...</span>
-                    <small>#0001</small>
-                </div>
-                <div class="user-actions">
-                    <button class="icon-btn" id="openProfileBtn">⚙️</button>
-                </div>
-            </footer>
-        </aside>
-
-        <main class="chat-main">
-            <header class="chat-header">
-                <span class="hashtag">#</span>
-                <h3 id="activeChannelTitle">global</h3>
-            </header>
-
-            <div id="messagesWrapper" class="scroller">
-                </div>
-
-            <div class="input-area">
-                <div class="input-wrapper">
-                    <button class="plus-btn">+</button>
-                    <input type="text" id="messageInput" placeholder="Mesaj gönder...">
-                    <button id="sendBtn">➤</button>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <div id="profileModal" class="overlay" style="display:none; z-index: 10001;">
-        <div class="auth-card" style="width: 400px;">
-            <h3>Profil Ayarları</h3>
-            <div style="margin: 20px 0;">
-                <label style="font-size: 12px; color: #b9bbbe;">KULLANICI ADINI DEĞİŞTİR</label>
-                <input type="text" id="newNameInput" placeholder="Yeni isminiz...">
-            </div>
-            <button id="saveProfileBtn" style="background: #248046;">Değişiklikleri Kaydet</button>
-            <button id="logoutBtn" style="background: #da373c; margin-top: 10px;">Çıkış Yap</button>
-            <button onclick="document.getElementById('profileModal').style.display='none'" style="background:transparent; margin-top:10px;">Vazgeç</button>
-        </div>
-    </div>
-
-    <script type="module" src="app.js"></script>
-
-    <script>
-        // Basit UI geçişleri için küçük yardımcılar
-        document.getElementById('toggleAuth')?.addEventListener('click', () => {
-            const rf = document.getElementById('registerFields');
-            const title = document.getElementById('authTitle');
-            const btn = document.getElementById('authBtn');
-            const toggle = document.getElementById('toggleAuth');
-
-            if (rf.style.display === 'none') {
-                rf.style.display = 'block';
-                title.innerText = 'Kayıt Ol';
-                btn.innerText = 'Kayıt Ol';
-                toggle.innerText = 'Zaten hesabın var mı? Giriş Yap';
-            } else {
-                rf.style.display = 'none';
-                title.innerText = 'Giriş Yap';
-                btn.innerText = 'Giriş Yap';
-                toggle.innerText = 'Hesabın yok mu? Kayıt Ol';
-            }
-        });
-
-        document.getElementById('openProfileBtn')?.addEventListener('click', () => {
-            document.getElementById('profileModal').style.display = 'flex';
-        });
-    </script>
-</body>
-</html>
+    <aside>
+      <div class="panel"><h3>📊 Topluluk özeti</h3><div id="feedStats"></div></div>
+      <div class="panel"><h3>Roller</h3><p class="small muted">Üye: paylaşım ve yorum. Operatör: içerik denetimi. Yönetici: topluluk yönetimi. Baş yönetici: tüm yetkiler.</p></div>
+    </aside>
+  </div>
+</section>
+<section id="pollsPage" class="hidden"><div class="sectionhead"><div><h1>Topluluk oylamaları</h1><p class="muted">Oyunu kullan, istersen değiştir veya geri al.</p></div><button id="newPollBtn" class="primary hidden" onclick="openPollComposer()">＋ Oylama oluştur</button></div><div id="pollList" class="feed"></div></section>
+<section id="leaderboardPage" class="hidden"><h1>🏆 Liderlik tablosu</h1><p class="muted">Topluluk katkı puanlarına göre sıralama (Üye adına tıklayarak profili inceleyebilirsin).</p><div class="panel"><table class="table"><thead><tr><th>#</th><th>Üye</th><th>Rol</th><th>Durum</th><th>Paylaşım</th><th>Yorum</th><th>Puan</th></tr></thead><tbody id="leaderRows"></tbody></table></div></section>
+<section id="adminPage" class="hidden"><div class="sectionhead"><div><h1>Yönetim merkezi</h1><p class="muted">İçerik, raporlar, kullanıcılar, yedekleme ve platform istatistikleri.</p></div><span class="tag gold" id="roleBadge">Yönetim</span></div><div class="notice">Bu sürüm tarayıcıda çalışan bir prototiptir. Gerçek çok kullanıcılı yayın, güvenli yetkilendirme ve dosya depolama için sunucu/veritabanı gerekir.</div><div class="stats" id="adminStats"></div><div class="panel"><h2>🛡️ Yönetim araçları</h2><div class="actions"><button onclick="showAdminTab('reports')">Rapor kuyruğu</button><button onclick="showAdminTab('users')">Kullanıcılar & roller</button><button onclick="showAdminTab('content')">İçerik yönetimi</button><button onclick="showAdminTab('analytics')">İstatistikler</button><button onclick="showAdminTab('audit')">İşlem kayıtları</button><button onclick="showAdminTab('backup')">Yedekleme</button></div></div><div id="adminContent" class="panel"></div></section>
+</main>
+<div id="modal" class="modal hidden"><div class="modalbox" id="modalBox"></div></div><div id="toast" class="toast hidden"></div>
+<script>
+const KEY='blokdiyari_v2_data';
+const seed={users:[{id:'u1',name:'admin',role:'Baş Yönetici',pass:'blockzone123',posts:2,comments:4,status:'Aktif',joined:Date.now()-90000000},{id:'u2',name:'CraftTR',role:'Operatör',pass:'craft123',posts:1,comments:2,status:'Aktif',joined:Date.now()-80000000},{id:'u3',name:'RedstonePro',role:'Üye',pass:'redstone123',posts:1,comments:1,status:'Aktif',joined:Date.now()-70000000}],posts:[
+{id:'p1',user:'admin',title:'BlokDiyarı’na hoş geldin!',body:'YouTube videolarını, oyun projelerini, geliştirme günlüklerini ve topluluk duyurularını burada paylaşabilirsin.',type:'Duyuru',eventMeta:'',spoiler:false,url:'',image:'',created:Date.now()-500000,updated:null,pinned:true,score:8,votesBy:{},comments:[{id:'c1',user:'CraftTR',text:'Hayırlı olsun! 🟩',created:Date.now()-300000,edited:null}]},
+{id:'p2',user:'CraftTR',title:'Hafta Sonu Build Battle Etkinliği',body:'Sunucumuzda tema belli oldu! Kuralları okuyup takımını hazırla.',type:'Etkinlik',eventMeta:'Cumartesi 20:00 · Kayıtlar Açık',spoiler:false,url:'',image:'',created:Date.now()-3000000,updated:null,pinned:false,score:5,votesBy:{},comments:[]},
+{id:'p3',user:'RedstonePro',title:'Oyun projemden geliştirme günlüğü',body:'Yeni özellikler, oynanış denemeleri ve geliştirme sürecinden görüntüler. Video bağlantısını paylaşımına ekleyebilirsin.',type:'Video',eventMeta:'',spoiler:false,url:'https://www.youtube.com/watch?v=dQw4w9WgXcQ',image:'',created:Date.now()-7000000,updated:null,pinned:false,score:3,votesBy:{},comments:[]}
+],polls:[{id:'v1',title:'Bir sonraki topluluk etkinliği ne olsun?',options:['Build Battle','BedWars turnuvası','Hayatta kalma yarışması'],votes:[2,4,3],voters:{},created:Date.now()-2000000}],reports:[],logs:[]};
+let db=load(),current=null,page='home',adminTab='reports',toastTimer=null,revealedSpoilers={};
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed);d.users=d.users.map(u=>({status:'Aktif',...u}));d.posts=d.posts.map(p=>({...p,votesBy:p.votesBy||{},eventMeta:p.eventMeta||'',spoiler:!!p.spoiler}));d.polls=d.polls.map(pl=>({...pl,voters:typeof pl.voters==='object'&&!Array.isArray(pl.voters)?pl.voters:{}}));return d}catch(e){return structuredClone(seed)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function date(t){return new Date(t).toLocaleString('tr-TR',{dateStyle:'medium',timeStyle:'short'})}
+function role(){return current?.role||'Misafir'}
+function rank(r){return ({'Baş Yönetici':5,'Yönetici':4,'Operatör':3,'Üye':1,'Misafir':0})[r]||0}
+function can(min=1){return rank(role())>=min}
+function getUser(name){return db.users.find(u=>u.name.toLowerCase()===String(name||'').toLowerCase())}
+function isRestricted(){if(!current)return false;let fresh=getUser(current.name);if(fresh)current=fresh;if(current.status==='Banlı'){toast('Hesabın banlı olduğu için bu işlemi yapamazsın');return true}if(current.status==='Susturuldu'){toast('Hesabın susturulduğu için paylaşım/yorum yapamazsın');return true}return false}
+function log(action,detail){db.logs.unshift({user:current?.name||'Sistem',action,detail,time:Date.now()});db.logs=db.logs.slice(0,150);save()}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hidden'),2300)}
+function modal(content){document.getElementById('modalBox').innerHTML=content;document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function confirmAction(message,onConfirm){modal(`<h2>Onay gerekiyor</h2><p class="muted">${esc(message)}</p><div class="actions"><button class="danger" id="confirmYesBtn">Onayla</button><button onclick="closeModal()">Vazgeç</button></div>`);document.getElementById('confirmYesBtn').onclick=()=>{closeModal();onConfirm()}}
+function go(p){page=p;document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));document.getElementById(p+'Page').classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='feed')renderFeed();if(p==='polls')renderPolls();if(p==='leaderboard')renderLeaders();if(p==='admin')renderAdmin();window.scrollTo(0,0)}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function refresh(){if(current){let fresh=getUser(current.name);current=fresh||null}document.getElementById('who').textContent=current?current.name+' · '+current.role+(current.status!=='Aktif'?' ('+current.status+')':''):'Misafir';document.getElementById('loginBtn').classList.toggle('hidden',!!current);document.getElementById('logoutBtn').classList.toggle('hidden',!current);document.getElementById('adminNav').classList.toggle('hidden',!can(3));document.getElementById('newPollBtn').classList.toggle('hidden',!can(3));renderHome()}
+function login(){modal(`<h2>BlokDiyarı giriş</h2><div class="field"><label>Kullanıcı adı</label><input id="loginName" placeholder="Kullanıcı adı"></div><div class="field"><label>Şifre</label><input id="loginPass" type="password" placeholder="Şifre"></div><div class="actions"><button class="primary" onclick="doLogin()">Giriş yap</button><button onclick="guest()">Misafir devam et</button><button class="ghost" onclick="closeModal()">Vazgeç</button></div><p class="small muted">Demo hesaplar: admin / blockzone123 · CraftTR / craft123 · RedstonePro / redstone123</p><hr><h3>Yeni üyelik</h3><div class="field"><label>Kullanıcı adı</label><input id="regName" placeholder="En az 3 karakter"></div><div class="field"><label>Şifre</label><input id="regPass" type="password" placeholder="En az 4 karakter"></div><button onclick="register()">Üye ol</button>`)}
+document.getElementById('loginBtn').onclick=login;
+document.getElementById('logoutBtn').onclick=()=>{current=null;refresh();go('home');toast('Çıkış yapıldı')};
+function doLogin(){let n=document.getElementById('loginName').value.trim(),p=document.getElementById('loginPass').value,u=db.users.find(x=>x.name.toLowerCase()===n.toLowerCase()&&x.pass===p);if(!u)return toast('Kullanıcı adı veya şifre hatalı');if(u.status==='Banlı')return toast('Bu hesap banlanmıştır');current=u;closeModal();refresh();toast('Hoş geldin '+u.name);log('Giriş yaptı','Oturum açıldı')}
+function guest(){current=null;closeModal();refresh();go('feed')}
+function register(){let n=document.getElementById('regName').value.trim(),p=document.getElementById('regPass').value;if(n.length<3||p.length<4)return toast('Kullanıcı adı/şifre çok kısa');if(db.users.some(u=>u.name.toLowerCase()===n.toLowerCase()))return toast('Bu kullanıcı adı alınmış');let u={id:'u'+Date.now(),name:n,role:'Üye',pass:p,posts:0,comments:0,status:'Aktif',joined:Date.now()};db.users.push(u);current=u;save();closeModal();refresh();toast('Üyeliğin oluşturuldu');log('Üye kaydı',n)}
+function openProfile(username){let u=getUser(username);if(!u)return toast('Kullanıcı bulunamadı');let userPosts=db.posts.filter(p=>p.user===u.name);let userComments=db.posts.flatMap(p=>p.comments.filter(c=>c.user===u.name));modal(`<h2>👤 ${esc(u.name)}</h2><div class="actions" style="margin-bottom:12px"><span class="tag green">${esc(u.role)}</span><span class="tag ${u.status==='Aktif'?'':'red'}">${esc(u.status)}</span><span class="tag">${points(u)} puan</span></div><div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>${userPosts.length}</b><span>Paylaşım</span></div><div class="stat"><b>${userComments.length}</b><span>Yorum</span></div><div class="stat"><b>${points(u)}</b><span>Puan</span></div></div><p class="small muted">Katılım: ${date(u.joined)}</p><h3>Son paylaşımları</h3>${userPosts.length?userPosts.slice(0,4).map(p=>`<div class="comment"><b>${esc(p.title)}</b> <small>· ${esc(p.type)} · ${date(p.created)}</small></div>`).join(''):'<p class="small muted">Henüz paylaşımı yok.</p>'}`)}
+function youtubeId(url){
+ try{
+  let u=new URL(url);
+  if(u.hostname.includes('youtu.be')) return u.pathname.split('/').filter(Boolean)[0]||'';
+  if(u.hostname.includes('youtube.com')){
+   if(u.pathname==='/watch') return u.searchParams.get('v')||'';
+   let m=u.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/);
+   return m?m[2]:'';
+  }
+ }catch(e){}
+ return '';
+}
+function renderShowcase(){
+ let vid=db.posts.find(p=>p.url&&youtubeId(p.url));
+ let el=document.getElementById('videoShowcase');
+ if(!vid){el.innerHTML='<p class="muted small">Henüz gömülebilir YouTube videosu yok.</p>';return}
+ let yid=youtubeId(vid.url);
+ el.innerHTML=`<div class="posthead"><b>${esc(vid.title)}</b><span class="tag blue">▶ Video</span></div><div class="small muted" style="margin-top:4px">Paylaşan: <button class="linkbtn" onclick="openProfile('${esc(vid.user)}')">${esc(vid.user)}</button> · ${vid.score} puan</div><div class="videoFrame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yid)}" title="${esc(vid.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+}
+function renderHome(){
+ let totalComments=db.posts.reduce((a,p)=>a+p.comments.length,0);
+ document.getElementById('homeStats').innerHTML=[['Üye',db.users.length],['Paylaşım',db.posts.length],['Yorum',totalComments],['Oylama',db.polls.length]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+ let latest=db.posts.slice().sort((a,b)=>b.created-a.created).slice(0,3);
+ let announcements=db.posts.filter(p=>p.type==='Duyuru'||p.type==='Etkinlik').sort((a,b)=>b.created-a.created).slice(0,3);
+ document.getElementById('latestUploads').innerHTML=latest.length?latest.map(p=>`<article class="post"><div class="posthead"><button class="linkbtn" onclick="openProfile('${esc(p.user)}')">${esc(p.user)}</button><span class="tag">${esc(p.type)}</span></div><h3>${esc(p.title)}</h3><p>${p.spoiler?'🔒 Spoiler içerik':esc(p.body.slice(0,115))+( !p.spoiler && p.body.length>115?'…':'')}</p><div class="small muted">${date(p.created)}</div><div class="postactions"><button onclick="go('feed')">İçeriği görüntüle →</button></div></article>`).join(''):'<div class="empty">Henüz yükleme yok.</div>';
+ document.getElementById('announcements').innerHTML=announcements.length?announcements.map(p=>`<article class="post"><div class="posthead"><b>${p.type==='Etkinlik'?'🎯':'📢'} ${esc(p.user)}</b><span class="tag ${p.type==='Etkinlik'?'blue':'gold'}">${esc(p.type)}</span></div><h3>${esc(p.title)}</h3>${p.eventMeta?`<div class="small muted">🗓️ ${esc(p.eventMeta)}</div>`:''}<p>${esc(p.body.slice(0,150))}${p.body.length>150?'…':''}</p><div class="small muted">${date(p.created)}</div></article>`).join(''):'<div class="empty">Şimdilik duyuru yok.</div>';
+ renderShowcase();
+ document.getElementById('featured').innerHTML=db.posts.filter(p=>p.type!=='Duyuru').slice().sort((a,b)=>b.score-a.score).slice(0,2).map(postHTML).join('')||'<div class="empty">Henüz içerik yok.</div>';
+ document.getElementById('miniLeaders').innerHTML=db.users.slice().sort((a,b)=>points(b)-points(a)).slice(0,4).map(u=>`<div class="sideitem"><button class="linkbtn" onclick="openProfile('${esc(u.name)}')">${esc(u.name)}</button><b>${points(u)} puan</b></div>`).join('')
+}
+function readImageSource(src){
+ let v=(src||'').trim();
+ if(!v) return '';
+ if(/^https?:\/\//i.test(v) || /^data:image\//i.test(v)) return v;
+ if(/^[a-zA-Z0-9_-]{4,40}$/.test(v)) return 'https://i.imgur.com/'+v+'.jpg';
+ return '';
+}
+function handleGalleryFile(input){
+ let file=input.files?.[0];
+ if(!file) return;
+ if(!file.type.startsWith('image/')) return toast('Lütfen geçerli bir görsel dosyası seç');
+ if(file.size>2*1024*1024) return toast('Görsel boyutu en fazla 2 MB olabilir');
+ let reader=new FileReader();
+ reader.onload=()=>{
+  let img=new Image();
+  img.onload=()=>{
+   let maxW=1000,scale=Math.min(1,maxW/img.width);
+   let c=document.createElement('canvas');
+   c.width=Math.round(img.width*scale);
+   c.height=Math.round(img.height*scale);
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   let out=c.toDataURL('image/jpeg',0.82);
+   document.getElementById('postImage').value=out;
+   let prev=document.getElementById('imgPreview');
+   prev.src=out;
+   prev.classList.remove('hidden');
+  };
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+}
+function clearComposerImage(){
+ document.getElementById('postImage').value='';
+ let f=document.getElementById('postFile');
+ if(f) f.value='';
+ let prev=document.getElementById('imgPreview');
+ if(prev){prev.src='';prev.classList.add('hidden')}
+}
+function toggleSpoiler(id){revealedSpoilers[id]=!revealedSpoilers[id];renderFeed();renderHome()}
+function postHTML(p){
+ let own=current&&current.name===p.user,staff=can(3),myVote=current?(p.votesBy?.[current.name]||0):0,ytId=p.url?youtubeId(p.url):'';
+ let isMasked=p.spoiler&&!revealedSpoilers[p.id];
+ let mediaBlock=`<p>${esc(p.body)}</p>${p.eventMeta?`<div class="eventBox">🗓️ <b>Etkinlik / Sunucu Bilgisi:</b> ${esc(p.eventMeta)}</div>`:''}${ytId?`<div class="videoFrame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}" title="${esc(p.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="videoLink" target="_blank" rel="noopener" href="${esc(p.url)}">▶ YouTube'da aç</a>`:''}${p.image?`<img class="postimg" src="${esc(p.image)}" alt="Paylaşılan görsel" onerror="this.classList.add('hidden')">`:''}`;
+ return `<article class="post ${p.pinned?'pinned':''}" id="post-${p.id}"><div class="posthead"><div class="author"><div class="avatar">${esc(p.user[0].toUpperCase())}</div><div><button class="linkbtn" onclick="openProfile('${esc(p.user)}')">${esc(p.user)}</button><div class="small muted">${date(p.created)} ${p.updated?'· Düzenlendi: '+date(p.updated):''}</div></div></div><div>${p.pinned?'<span class="tag gold">📌 Sabitlendi</span> ':''}${p.spoiler?'<span class="tag red">🔒 Spoiler</span> ':''}<span class="tag">${esc(p.type)}</span></div></div><h3>${esc(p.title)}</h3>${p.spoiler?`<div class="spoilerWrap ${isMasked?'masked':''}"><div class="spoilerContent">${mediaBlock}</div>${isMasked?`<div class="spoilerOverlay"><span class="tag red">🔒 Spoiler İçerik</span><button onclick="toggleSpoiler('${p.id}')">İçeriği göster</button></div>`:`<div style="margin-top:6px"><button class="ghost small" onclick="toggleSpoiler('${p.id}')">Spoiler perdesini kapat</button></div>`}</div>`:mediaBlock}<div class="vote"><button class="${myVote===1?'activeVote':''}" onclick="votePost('${p.id}',1)">▲</button><span class="score">${p.score}</span><button class="${myVote===-1?'activeVote':''}" onclick="votePost('${p.id}',-1)">▼</button><span class="small muted">${myVote===1?'Yukarı oy verdin · tıkla geri al/değiştir':myVote===-1?'Aşağı oy verdin · tıkla geri al/değiştir':'Oy vermek için tıkla'}</span></div><div class="postactions"><button onclick="toggleComments('${p.id}')">💬 ${p.comments.length} yorum</button><button onclick="openReportModal('${p.id}')">⚑ Raporla</button>${own||staff?`<button onclick="editPost('${p.id}')">✎ Düzenle</button>`:''}${staff?`<button onclick="pinPost('${p.id}')">${p.pinned?'Raptiyeyi kaldır':'📌 Raptiyele'}</button><button class="danger" onclick="deletePost('${p.id}')">Sil</button>`:''}</div><div id="comments-${p.id}" class="hidden"><div class="commentlist">${p.comments.map(c=>`<div class="comment"><button class="linkbtn" onclick="openProfile('${esc(c.user)}')">${esc(c.user)}</button> <small>${date(c.created)} ${c.edited?'· düzenlendi':''}</small>${current&&current.name===c.user?`<span class="commenttools"><button onclick="editComment('${p.id}','${c.id}')">Düzenle</button><button onclick="deleteComment('${p.id}','${c.id}')">Sil</button></span>`:''}<div>${esc(c.text)}</div></div>`).join('')}</div>${current?`<div class="row" style="margin-top:8px"><input id="comment-${p.id}" placeholder="Yorum yaz..."><button class="primary" onclick="addComment('${p.id}')">Gönder</button></div>`:'<p class="small muted">Yorum yapmak için giriş yap.</p>'}</div></article>`
+}
+function renderFeed(){
+ let q=(document.getElementById('searchFeed')?.value||'').trim().toLowerCase();
+ let a=db.posts.slice(),s=document.getElementById('sortFeed').value,f=document.getElementById('filterFeed').value;
+ if(f!=='all')a=a.filter(p=>p.type===f);
+ if(q)a=a.filter(p=>p.title.toLowerCase().includes(q)||p.body.toLowerCase().includes(q)||p.user.toLowerCase().includes(q)||(p.eventMeta||'').toLowerCase().includes(q));
+ a.sort((x,y)=>y.pinned-x.pinned||(s==='top'?y.score-x.score:s==='comments'?y.comments.length-x.comments.length:y.created-x.created));
+ document.getElementById('feed').innerHTML=a.length?a.map(postHTML).join(''):'<div class="empty">Arama veya filtreye uygun içerik bulunamadı.</div>';
+ document.getElementById('feedStats').innerHTML=`<div class="sideitem"><span>Toplam içerik</span><b>${db.posts.length}</b></div><div class="sideitem"><span>Toplam yorum</span><b>${db.posts.reduce((n,p)=>n+p.comments.length,0)}</b></div><div class="sideitem"><span>Rapor bekleyen</span><b>${db.reports.filter(r=>r.status==='Bekliyor').length}</b></div>`
+}
+function openComposer(p=null){
+ if(!current)return login();
+ if(isRestricted())return;
+ let editing=!!p,curImg=p?.image||'';
+ modal(`<h2>${editing?'İçeriği düzenle':'Yeni içerik paylaş'}</h2>
+ <div class="field"><label>Başlık</label><input id="postTitle" maxlength="100" value="${esc(p?.title||'')}"></div>
+ <div class="field"><label>Kategori</label><select id="postType">${['Video','Rehber','Haber','Etkinlik','Fikir'].map(x=>`<option ${p?.type===x?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="field"><label>Etkinlik / Sunucu detayı (isteğe bağlı)</label><input id="postEvent" value="${esc(p?.eventMeta||'')}" placeholder="Örn: Pazar 19:00 · BedWars Lobi"></div>
+ <div class="field"><label>Açıklama</label><textarea id="postBody" maxlength="3000">${esc(p?.body||'')}</textarea></div>
+ <div class="field"><label>YouTube video linkini buraya yapıştır (isteğe bağlı)</label><input id="postUrl" value="${esc(p?.url||'')}" placeholder="https://www.youtube.com/watch?v=..."></div>
+ <div class="field"><label>Görsel bağlantısı veya görsel ID (varsa doğrudan kullanır)</label><input id="postImage" value="${esc(curImg)}" placeholder="https://... veya görsel ID"></div>
+ <div class="field"><label>Ya da galeriden / cihazdan görsel seç</label><input type="file" id="postFile" accept="image/*" onchange="handleGalleryFile(this)"><img id="imgPreview" class="postimg ${curImg?'':'hidden'}" src="${esc(curImg)}" alt="Önizleme" onerror="this.classList.add('hidden')"></div>
+ <label class="checkline"><input type="checkbox" id="postSpoiler" ${p?.spoiler?'checked':''}> Spoiler / hassas içerik olarak gizle</label>
+ <p class="small muted">Görsel bağlantısı veya ID girilmezse galeriden seçilen görsel küçültülerek eklenir.</p>
+ <div class="actions"><button class="primary" onclick="savePost('${p?.id||''}')">Yayınla</button><button onclick="clearComposerImage()">Görseli temizle</button><button onclick="closeModal()">İptal</button></div>`)
+}
+function editPost(id){let p=db.posts.find(x=>x.id===id);if(!p||!(current?.name===p.user||can(3)))return;openComposer(p)}
+function savePost(id){
+ if(isRestricted())return;
+ let title=document.getElementById('postTitle').value.trim(),body=document.getElementById('postBody').value.trim(),url=document.getElementById('postUrl').value.trim(),rawImg=document.getElementById('postImage').value.trim(),eventMeta=document.getElementById('postEvent').value.trim(),spoiler=document.getElementById('postSpoiler').checked;
+ if(!title||!body)return toast('Başlık ve açıklama gerekli');
+ if(url&&!/^https?:\/\//i.test(url))return toast('Bağlantı http:// veya https:// ile başlamalı');
+ let image=readImageSource(rawImg);
+ if(rawImg&&!image)return toast('Geçersiz görsel bağlantısı veya ID');
+ let p=id?db.posts.find(x=>x.id===id):null;
+ if(p){
+  if(p.user!==current.name&&!can(3))return toast('Yetkin yok');
+  Object.assign(p,{title,body,url,image,eventMeta,spoiler,type:document.getElementById('postType').value,updated:Date.now()});
+  log('İçerik düzenlendi',title);
+ }else{
+  db.posts.unshift({id:'p'+Date.now(),user:current.name,title,body,url,image,eventMeta,spoiler,type:document.getElementById('postType').value,created:Date.now(),updated:null,pinned:false,score:0,votesBy:{},comments:[]});
+  let u=getUser(current.name);if(u)u.posts++;
+  log('İçerik yayınlandı',title);
+ }
+ save();closeModal();renderFeed();renderHome();toast('Kaydedildi')
+}
+function votePost(id,v){
+ if(!current)return login();
+ let p=db.posts.find(x=>x.id===id);if(!p)return;
+ p.votesBy=p.votesBy||{};
+ let prev=p.votesBy[current.name]||0;
+ if(prev===v){
+  p.score-=prev;
+  delete p.votesBy[current.name];
+  toast('Oyun geri alındı');
+ }else{
+  p.score+=v-prev;
+  p.votesBy[current.name]=v;
+  toast(v===1?'Yukarı oy verildi':'Aşağı oy verildi');
+ }
+ save();renderFeed();renderHome()
+}
+function toggleComments(id){document.getElementById('comments-'+id).classList.toggle('hidden')}
+function addComment(id){
+ if(!current)return login();
+ if(isRestricted())return;
+ let inp=document.getElementById('comment-'+id),txt=inp.value.trim(),p=db.posts.find(x=>x.id===id);
+ if(!txt||!p)return;
+ p.comments.push({id:'c'+Date.now(),user:current.name,text:txt,created:Date.now(),edited:null});
+ let u=getUser(current.name);if(u)u.comments++;
+ save();renderFeed();document.getElementById('comments-'+id)?.classList.remove('hidden');log('Yorum eklendi',p.title)
+}
+function editComment(pid,cid){
+ let c=db.posts.find(p=>p.id===pid)?.comments.find(c=>c.id===cid);if(!c)return;
+ modal(`<h2>Yorumu düzenle</h2><div class="field"><textarea id="editCommentText">${esc(c.text)}</textarea></div><div class="actions"><button class="primary" id="saveCommentBtn">Kaydet</button><button onclick="closeModal()">İptal</button></div>`);
+ document.getElementById('saveCommentBtn').onclick=()=>{
+  let v=document.getElementById('editCommentText').value.trim();if(!v)return toast('Yorum boş olamaz');
+  c.text=v;c.edited=Date.now();save();closeModal();renderFeed();document.getElementById('comments-'+pid)?.classList.remove('hidden');log('Yorum düzenlendi',pid)
+ }
+}
+function deleteComment(pid,cid){
+ confirmAction('Bu yorumu silmek istediğine emin misin?',()=>{
+  let p=db.posts.find(x=>x.id===pid);if(!p)return;
+  let target=p.comments.find(c=>c.id===cid);
+  p.comments=p.comments.filter(c=>c.id!==cid);
+  if(target){let u=getUser(target.user);if(u&&u.comments>0)u.comments--}
+  save();renderFeed();document.getElementById('comments-'+pid)?.classList.remove('hidden');log('Yorum silindi',pid);toast('Yorum silindi')
+ })
+}
+function pinPost(id){if(!can(3))return;let p=db.posts.find(x=>x.id===id);p.pinned=!p.pinned;save();renderFeed();renderHome();log(p.pinned?'İçerik raptiyelendi':'Raptiye kaldırıldı',p.title)}
+function deletePost(id){if(!can(3))return;confirmAction('Bu paylaşımı ve tüm yorumlarını silmek istediğine emin misin?',()=>{db.posts=db.posts.filter(x=>x.id!==id);save();renderFeed();renderHome();if(page==='admin')renderAdmin();log('İçerik silindi',id);toast('İçerik silindi')})}
+function openReportModal(id){
+ if(!current)return login();
+ modal(`<h2>⚑ İçeriği raporla</h2><div class="field"><label>Rapor nedeni</label><select id="reportReason"><option>Spam / Reklam</option><option>Hakaret / Saygısızlık</option><option>Yanlış bilgi</option><option>Spoiler kural ihlali</option><option>Diğer</option></select></div><div class="field"><label>Açıklama (isteğe bağlı)</label><textarea id="reportNote" placeholder="Kısa detay yazabilirsin..."></textarea></div><div class="actions"><button class="primary" onclick="submitReport('${id}')">Rapor gönder</button><button onclick="closeModal()">İptal</button></div>`)
+}
+function submitReport(id){
+ let reason=document.getElementById('reportReason').value,note=document.getElementById('reportNote').value.trim();
+ db.reports.unshift({id:'r'+Date.now(),postId:id,by:current.name,reason:note?`${reason}: ${note}`:reason,status:'Bekliyor',created:Date.now()});
+ save();closeModal();toast('Rapor yönetime gönderildi');log('İçerik raporlandı',id)
+}
+function openPollComposer(){if(!can(3))return;modal(`<h2>Oylama oluştur</h2><div class="field"><label>Soru</label><input id="pollTitle"></div><div class="field"><label>Seçenekler (her satıra bir seçenek)</label><textarea id="pollOpts" placeholder="Birinci seçenek&#10;İkinci seçenek&#10;Üçüncü seçenek"></textarea></div><button class="primary" onclick="savePoll()">Oylamayı yayınla</button> <button onclick="closeModal()">İptal</button>`)}
+function savePoll(){let title=document.getElementById('pollTitle').value.trim(),opts=document.getElementById('pollOpts').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!title||opts.length<2)return toast('Soru ve en az iki seçenek gerekli');db.polls.unshift({id:'v'+Date.now(),title,options:opts,votes:opts.map(()=>0),voters:{},created:Date.now()});save();closeModal();renderPolls();log('Oylama oluşturuldu',title)}
+function renderPolls(){
+ document.getElementById('pollList').innerHTML=db.polls.map(p=>{
+  let total=p.votes.reduce((a,b)=>a+b,0),myChoice=current?(p.voters?.[current.name]??-1):-1;
+  return `<div class="post"><div class="posthead"><h3>${esc(p.title)}</h3><span class="tag">${date(p.created)}</span></div>${p.options.map((o,i)=>{let chosen=myChoice===i;return `<div style="margin:13px 0"><div class="row"><span>${esc(o)} ${chosen?'<span class="tag green">Senin oyun</span>':''}</span><b>${p.votes[i]} oy · ${total?Math.round(p.votes[i]/total*100):0}%</b></div><div class="bar"><i style="width:${total?p.votes[i]/total*100:0}%"></i></div><div class="actions" style="margin-top:6px"><button class="${chosen?'primary':''}" onclick="castVote('${p.id}',${i})">${chosen?'Oyu geri al':'Oy ver'}</button></div></div>`}).join('')}<div class="small muted">Toplam ${total} oy</div>${can(4)?`<button class="danger" style="margin-top:10px" onclick="deletePoll('${p.id}')">Oylamayı sil</button>`:''}</div>`
+ }).join('')||'<div class="empty">Henüz oylama yok.</div>'
+}
+function castVote(id,i){
+ if(!current)return login();
+ let p=db.polls.find(x=>x.id===id);if(!p)return;
+ p.voters=p.voters||{};
+ let prev=p.voters[current.name];
+ if(prev===i){
+  p.votes[i]=Math.max(0,p.votes[i]-1);
+  delete p.voters[current.name];
+  toast('Oyun geri alındı');
+ }else{
+  if(prev!==undefined)p.votes[prev]=Math.max(0,p.votes[prev]-1);
+  p.votes[i]++;
+  p.voters[current.name]=i;
+  toast(prev!==undefined?'Oyun değiştirildi':'Oyun kaydedildi');
+ }
+ save();renderPolls();log('Oylama güncellendi',p.title)
+}
+function deletePoll(id){if(!can(4))return;confirmAction('Bu oylamayı silmek istediğine emin misin?',()=>{db.polls=db.polls.filter(p=>p.id!==id);save();renderPolls();log('Oylama silindi',id);toast('Oylama silindi')})}
+function points(u){return u.posts*10+u.comments*3}
+function renderLeaders(){document.getElementById('leaderRows').innerHTML=db.users.slice().sort((a,b)=>points(b)-points(a)).map((u,i)=>`<tr><td>${i+1}</td><td><button class="linkbtn" onclick="openProfile('${esc(u.name)}')">${esc(u.name)}</button></td><td>${esc(u.role)}</td><td><span class="tag ${u.status==='Aktif'?'green':'red'}">${esc(u.status)}</span></td><td>${u.posts}</td><td>${u.comments}</td><td><b>${points(u)}</b></td></tr>`).join('')}
+function renderAdmin(){if(!can(3))return go('home');document.getElementById('roleBadge').textContent=role();let comments=db.posts.reduce((n,p)=>n+p.comments.length,0);document.getElementById('adminStats').innerHTML=[['Üyeler',db.users.length],['İçerikler',db.posts.length],['Yorumlar',comments],['Bekleyen rapor',db.reports.filter(r=>r.status==='Bekliyor').length]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');showAdminTab(adminTab)}
+function showAdminTab(t){
+ adminTab=t;let el=document.getElementById('adminContent');
+ if(t==='reports'){el.innerHTML=`<h2>⚑ Rapor kuyruğu</h2>${db.reports.map(r=>`<div class="comment"><b>${esc(r.by)}</b> · ${date(r.created)}<p>${esc(r.reason)}</p><small>İçerik: ${esc(r.postId)} · Durum: ${r.status}</small><div class="actions"><button onclick="resolveReport('${r.id}')">Çözüldü</button><button class="danger" onclick="dismissReport('${r.id}')">Reddet / kaldır</button><button onclick="jumpPost('${r.postId}')">İçeriğe git</button></div></div>`).join('')||'<p class="muted">Bekleyen rapor yok.</p>'}`}
+ else if(t==='users'){el.innerHTML=`<h2>👥 Kullanıcılar ve roller</h2><p class="small muted">Rol değiştirmek için Baş Yönetici hesabı gerekir. Susturma/ban işlemleri Yönetici ve üzeri içindir.</p><table class="table"><tr><th>Kullanıcı</th><th>Rol</th><th>Durum</th><th>Katılım</th><th>İşlem</th></tr>${db.users.map(u=>`<tr><td>${esc(u.name)}</td><td><select id="role-${u.id}" ${can(5)?'':'disabled'}>${['Üye','Operatör','Yönetici','Baş Yönetici'].map(r=>`<option ${u.role===r?'selected':''}>${r}</option>`).join('')}</select></td><td><select id="status-${u.id}" ${can(4)?'':'disabled'}>${['Aktif','Susturuldu','Banlı'].map(s=>`<option ${u.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td>${date(u.joined)}</td><td><button onclick="saveUserMod('${u.id}')" ${can(4)?'':'disabled'}>Kaydet</button></td></tr>`).join('')}</table>`}
+ else if(t==='content'){el.innerHTML=`<h2>🗂️ İçerik yönetimi</h2><table class="table"><tr><th>Başlık</th><th>Yazar</th><th>Tarih</th><th>Durum</th><th></th></tr>${db.posts.map(p=>`<tr><td>${esc(p.title)}</td><td>${esc(p.user)}</td><td>${date(p.created)}</td><td>${p.pinned?'📌 Sabit':''}</td><td><button class="danger" onclick="deletePost('${p.id}')">Sil</button></td></tr>`).join('')}</table>`}
+ else if(t==='analytics'){let totalVotes=db.polls.reduce((n,p)=>n+p.votes.reduce((a,b)=>a+b,0),0),totalComments=db.posts.reduce((n,p)=>n+p.comments.length,0),top=db.posts.slice().sort((a,b)=>b.score-a.score)[0];el.innerHTML=`<h2>📈 Platform istatistikleri</h2><div class="stats"><div class="stat"><b>${db.users.length}</b><span>Kayıtlı hesap</span></div><div class="stat"><b>${db.posts.length}</b><span>Toplam paylaşım</span></div><div class="stat"><b>${totalComments}</b><span>Yorum</span></div><div class="stat"><b>${totalVotes}</b><span>Oylama katılımı</span></div></div><h3>İçerik türleri</h3>${['Video','Rehber','Haber','Etkinlik','Fikir','Duyuru'].map(k=>{let n=db.posts.filter(p=>p.type===k).length;return `<p>${k} — ${n}<div class="bar"><i style="width:${db.posts.length?n/db.posts.length*100:0}%"></i></div></p>`}).join('')}<p class="muted small">En yüksek puanlı içerik: ${top?esc(top.title):'Yok'}</p>`}
+ else if(t==='audit'){el.innerHTML=`<h2>📜 İşlem kayıtları</h2><table class="table"><tr><th>Tarih</th><th>Kullanıcı</th><th>İşlem</th><th>Detay</th></tr>${db.logs.map(l=>`<tr><td>${date(l.time)}</td><td>${esc(l.user)}</td><td>${esc(l.action)}</td><td>${esc(l.detail)}</td></tr>`).join('')||'<tr><td colspan="4">Henüz kayıt yok.</td></tr>'}</table>`}
+ else if(t==='backup'){el.innerHTML=`<h2>💾 Yedekleme ve geri yükleme</h2><p class="small muted">Verileri JSON olarak indirebilir veya önceden alınmış bir JSON yedeğini geri yükleyebilirsin.</p><div class="actions"><button class="primary" onclick="exportBackup()">JSON indir</button><label class="button" style="display:inline-flex;align-items:center;border:1px solid var(--line);background:#1b2b24;border-radius:10px;padding:9px 13px;cursor:pointer">JSON yükle<input type="file" accept="application/json" class="hidden" onchange="importBackup(this)"></label><button class="danger" onclick="resetDemoData()">Varsayılana sıfırla</button></div>`}
+}
+function resolveReport(id){let r=db.reports.find(x=>x.id===id);r.status='Çözüldü';save();renderAdmin();log('Rapor çözüldü',id)}
+function dismissReport(id){db.reports=db.reports.filter(x=>x.id!==id);save();renderAdmin();log('Rapor reddedildi',id)}
+function jumpPost(id){go('feed');setTimeout(()=>{let el=document.getElementById('post-'+id);if(el){document.getElementById('comments-'+id)?.classList.remove('hidden');el.scrollIntoView({behavior:'smooth'})}},100)}
+function saveUserMod(id){
+ let u=db.users.find(x=>x.id===id);if(!u)return;
+ let newStatus=document.getElementById('status-'+id).value;
+ if(can(4)){u.status=newStatus}
+ if(can(5)){
+  let newRole=document.getElementById('role-'+id).value;
+  if(u.role==='Baş Yönetici'&&newRole!=='Baş Yönetici'&&db.users.filter(x=>x.role==='Baş Yönetici').length===1)return toast('Son baş yöneticinin rolü değiştirilemez');
+  u.role=newRole;
+ }
+ save();refresh();renderAdmin();log('Kullanıcı moderasyonu',`${u.name} (${u.role}, ${u.status})`);toast('Kullanıcı güncellendi')
+}
+function exportBackup(){
+ let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='blokdiyari-yedek.json';a.click();URL.revokeObjectURL(a.href);toast('Yedek indirildi')
+}
+function importBackup(input){
+ let file=input.files?.[0];if(!file)return;
+ let r=new FileReader();
+ r.onload=()=>{try{let parsed=JSON.parse(r.result);if(!Array.isArray(parsed.users)||!Array.isArray(parsed.posts))return toast('Geçersiz yedek dosyası');db=load();db={users:parsed.users,posts:parsed.posts,polls:parsed.polls||[],reports:parsed.reports||[],logs:parsed.logs||[]};save();current=null;refresh();renderAdmin();toast('Yedek geri yüklendi')}catch(e){toast('JSON okunamadı')}};
+ r.readAsText(file)
+}
+function resetDemoData(){confirmAction('Tüm yerel verileri silip varsayılan başlangıç verilerine dönmek istiyor musun?',()=>{localStorage.removeItem(KEY);db=load();current=null;refresh();go('home');toast('Varsayılan verilere dönüldü')})}
+refresh();go('home');
+</script>
+</body></html>
